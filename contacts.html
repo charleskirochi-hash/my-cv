@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contacts</title>
+    <style>
+        body{font-family: Arial; padding: 20px;}
+        .menu{background: white; padding: 10px; text-align: left;}
+        .menu a{text-decoration: none; margin: 0 20px; font-weight: bold; line-height: 2;}
+        .contact-box{background: #f4f4f4; padding: 15px; border-radius: 8px;}
+        input, textarea{width: 300px; padding: 8px; margin-bottom: 10px; border: 1px solid #7B1E1E; /* word dark red border */;}
+        label{color:#800000; font-weight: bold;}
+        textarea{height: 100px;} /* word small send button*/
+        .send-btn{background: #0E7A0A; /* word dark green */ color: white; padding: 4px 12px; border: none; cursor: pointer; font-weight: bold;}
+        input[type="submit"]{
+            width: 70px;
+            background: #0E7A0E;
+            color: white;
+            padding: 4px 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        input[type="checkbox"]{width: auto;}
+        .frame{
+    border: 2px solid #800000;
+    padding: 15px;
+    background: white;}
+    </style>
+</head>
+<body>
+    <div class="menu">
+        <a href="index.html">1. Home</a><br>
+        <a href="experience.html">2. Personal Experience</a><br>
+        <a href="contacts.html">3. Contacts</a><br>
+        <a href="hobbies.html">4. Hobbies</a><br>
+    </div>
+
+    <h2>My Contacts</h2>
+    <div class="contact-box">
+        <p><b>Phone:</b> 0702503403</p>
+        <p><b>Location:</b> Kisii, Kenya</p>
+        <p><b>Email Address:</b> charleskirochi@gmail.com</p>
+        <p><a href="mailto:charleskirochi@gmail.com">Email me</a></p>
+    </div>
+
+    <hr>
+
+    <!-- FORM AS REQUIRED IN ASSIGNMENT -->
+    <div class="frame">
+
+    <form action="mailto:shadrackmwita7@gmail.com" method="post" enctype="text/plain">
+        <label>Enter your Name:</label><br>
+        <input type="text" name="Name" required><br>
+
+        <label>E-mail address:</label><br>
+        <input type="email" name="Email" required><br>
+
+        <label>Message Subject:</label><br>
+        <input type="text" name="Subject"><br>
+
+        <label>Enter your Message:</label><br>
+        <textarea name="Message" required></textarea><br>
+
+        <input type="checkbox" name="Copy"><span style="width:auto; color: #800000;"> E-mail a copy of this message to your own address.<br><br>
+
+        <input type="submit" value="Send" class="send-btn">
+    </form></div>
+
+    <p class="thanks">Thank you for visiting my portfolio. Feel free to contact me anytime.</p>
+
+    <script>
+function validateForm() {
+  // Get the values and remove spaces
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var subject = document.getElementById("subject").value.trim();
+  var message = document.getElementById("message").value.trim();
+  var error = document.getElementById("errorMsg");
+
+  // 1. Check Name
+  if (name == "") {
+    error.innerHTML = "Please enter your Name!";
+    document.getElementById("name").focus();
+    document.getElementById("name").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // 2. Check Email - empty or no @
+  if (email == "" || email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+    error.innerHTML = "Please enter a valid E-mail address!";
+    document.getElementById("email").focus();
+    document.getElementById("email").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // 3. Check Subject
+  if (subject == "") {
+    error.innerHTML = "Please enter Message Subject!";
+    document.getElementById("subject").focus();
+    document.getElementById("subject").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // 4. Check Message
+  if (message == "") {
+    error.innerHTML = "Please enter your Message!";
+    document.getElementById("message").focus();
+    document.getElementById("message").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // If everything is filled - allow to send
+  alert("Thank you " + name + "! Your message has been sent successfully.");
+  return true;
+}
+</script>
+</body>
+</html>
